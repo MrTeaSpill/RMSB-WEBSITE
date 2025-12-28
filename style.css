@@ -1,0 +1,335 @@
+/* --- style.css --- */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+/* ================================
+   BRAND-ALIGNED COLOR SYSTEM
+   (Derived from Ragam Muhibbah logo)
+================================ */
+:root {
+    /* Brand hues (softened) */
+    --brand-teal: #3a8f9c;
+    --brand-teal-dark: #2f6f79;
+    --brand-orange: #e39b4a;
+    --brand-orange-soft: #f3cfa5;
+
+    /* Layout colors */
+    --sidebar-bg: #3f4a4d;       /* Cool dark grey w/ teal undertone */
+    --sidebar-btn: #4f6f75;
+    --sidebar-btn-hover: #5f868e;
+
+    --main-bg: #f4f7f8;          /* Clean, light neutral */
+    --header-bg: #3a8f9c;
+
+    /* Text */
+    --text-light: #ffffff;
+    --text-dark: #2e2e2e;
+    --text-muted: #6f6f6f;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--main-bg);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- MAIN LAYOUT --- */
+.d-flex {
+    display: flex;
+    height: 100%;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    color: var(--text-light);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.12);
+    z-index: 10;
+}
+
+.user-profile {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.user-avatar i {
+    font-size: 80px;
+    margin-bottom: 15px;
+    color: var(--brand-orange);
+}
+
+.user-name {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.user-role {
+    font-size: 0.9rem;
+    color: #cfd8dc;
+    letter-spacing: 1px;
+}
+
+/* --- SIDEBAR BUTTONS --- */
+.menu-items {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu-btn {
+    display: block;
+    padding: 12px;
+    background-color: var(--sidebar-btn);
+    color: var(--text-light);
+    text-align: center;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: background-color 0.3s;
+}
+
+.menu-btn:hover {
+    background-color: var(--sidebar-btn-hover);
+}
+
+/* Logout button (kept red for UX clarity) */
+.btn-logout {
+    background-color: #c94b46 !important;
+    margin-top: auto;
+}
+
+.btn-logout:hover {
+    background-color: #b03b36 !important;
+}
+
+/* --- MAIN CONTENT --- */
+.content-wrapper {
+    flex-grow: 1;
+    padding: 40px;
+    overflow-y: auto;
+    position: relative;
+    background-color: var(--main-bg);
+}
+
+/* Explicitly remove decorative artifacts */
+.content-wrapper::after {
+    content: none !important;
+}
+
+.welcome-header {
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+}
+
+/* --- REMINDER BOX --- */
+.reminder-box {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.reminder-header {
+    background-color: var(--header-bg);
+    color: var(--text-light);
+    padding: 15px 25px;
+}
+
+.reminder-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.table-container {
+    padding: 20px;
+}
+
+/* --- TABLE --- */
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff; /* BODY = light */
+    border-radius: 8px;
+    overflow: hidden;
+    border: 5px solid #0f0e0e; /* black outline */
+}
+
+.styled-table th,
+.styled-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* Header (darker than body) */
+.styled-table th {
+    background-color: #c4cdd0; /* darker header */
+    color: var(--text-dark);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* Body rows */
+.styled-table tbody tr {
+    background-color: #f5f5f5;
+}
+
+.styled-table tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+
+/* Status */
+.status-completed {
+    color: #2e9b5e;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-pending {
+    color: #c94b46;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* --- TASK ACTIONS --- */
+.task-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.task-btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 20px;
+    text-transform: uppercase;
+    transition: background-color 0.3s;
+}
+
+/* Edit */
+.task-btn.edit {
+    background-color: var(--brand-teal);
+    color: #ffffff;
+}
+
+.task-btn.edit:hover {
+    background-color: var(--brand-teal-dark);
+}
+
+/* Delete */
+.task-btn.delete {
+    background-color: #c94b46;
+    color: #ffffff;
+}
+
+.task-btn.delete:hover {
+    background-color: #b03b36;
+}
+
+/* --- FORMS --- */
+.form-card {
+    max-width: 650px;
+    background-color: #ffffff;
+    padding: 30px 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.form-card label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #444;
+}
+
+.form-card input,
+.form-card textarea,
+.form-card select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #cfd8dc;
+    font-size: 0.9rem;
+}
+
+.form-card textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* Primary */
+.btn-primary {
+    background-color: var(--brand-teal);
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background-color: var(--brand-teal-dark);
+}
+
+/* Secondary */
+.btn-secondary {
+    background-color: #8c8c8c;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+}
+
+.btn-secondary:hover {
+    background-color: #777777;
+}
+
+/* --- DELETE CONFIRMATION --- */
+.delete-card {
+    max-width: 520px;
+    background-color: #ffffff;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.delete-card h2 {
+    color: #c94b46;
+    margin-bottom: 15px;
+}
+
+.delete-card p {
+    color: #555;
+    line-height: 1.6;
+}
+
+.delete-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
